@@ -49,6 +49,16 @@ h1 span{display:inline-block;font:500 clamp(21px,1.93vw,29px)/1.15 "Segoe UI",Ar
 .lead,.card-body p,.record p,.columns{font-size:16px;line-height:1.95;color:var(--sub)}
 .lead{max-width:466px;text-wrap:pretty;margin:18px 28px 0 0}
 .actions{gap:16px;margin-top:32px}
+.contact-row,.contact-row a,#copy-email{display:flex;align-items:center}
+.contact-row{margin-top:13px;gap:14px;font-size:15px;color:#364e70}
+.contact-row a{min-height:42px;gap:9px}
+.contact-row .mail,.contact-row a:hover{color:var(--blue)}
+#email-address{user-select:all}
+#copy-email{gap:6px;min-height:42px;font-size:13px;font-weight:550;color:var(--blue)}
+#copy-email::before{content:"";height:15px;width:1px;margin-right:8px;background:#cad5e6}
+#copy-email .icon{width:16px;height:16px}
+#copy-email:hover span,.sheet-contact a:hover{text-decoration:underline;text-underline-offset:3px}
+#copy-email[data-copied]{color:#147351}
 .primary,.secondary{border-radius:9px;gap:11px;justify-content:center;font-size:15px;font-weight:600;min-height:48px;padding:0 24px}
 .primary{color:white;background:var(--blue);box-shadow:0 4px 12px #2555ee1c}
 .secondary{color:#203150;background:#ffffffb3;border:1px solid #cbd5e7}
@@ -159,7 +169,8 @@ body:has(dialog[open]){overflow:hidden}
 .toolbar{position:sticky;top:0;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--line);background:white}
 .toolbar .primary{font-size:14px;padding:0 15px;min-height:40px}
 .sheet{padding:24px 34px 42px;font-size:14px;line-height:1.65}
-.sheet>h2{font-size:30px}.sheet>a{color:var(--blue)}
+.sheet>h2{font-size:30px}
+.sheet-contact{display:flex;flex-wrap:wrap;gap:2px 20px;color:var(--blue)}
 .sheet h3{color:var(--blue);margin:1.05em 0 .45em;border-bottom:1px solid #a8bbd7;padding-bottom:.2em;font-size:1.23em}
 .sheet h4{font-size:1.05em;margin:.65em 0 .2em}
 .sheet p{color:#364762}
@@ -209,8 +220,11 @@ body:has(dialog[open]){overflow:hidden}
  .record{display:block;padding:0}.record+.record{padding-top:24px;margin-top:24px}
  time{font-size:14px}.record h3{margin:8px 0}.record h3 span{display:block;padding:4px 0 0;font-size:15px}
  .record p,.columns{font-size:15px}.awards b{font-size:13px}
- footer .wrap{font-size:13px;gap:14px;min-height:90px;flex-wrap:wrap;padding:25px 0}
- footer .wrap span{width:100%}
+ .contact-row{margin-top:9px;font-size:14px;gap:12px}
+ figure{margin-top:14px}
+ footer .wrap{display:grid;grid-template-columns:1fr auto;gap:13px 9px;font-size:13px;padding:25px 0}
+ footer .wrap a:nth-child(2),footer .wrap a:nth-child(3){grid-column:1}
+ footer .wrap a:last-child{grid-row:1;grid-column:2}
  .sheet{padding:15px 20px 36px}.toolbar{padding:10px 16px}
 }
 @media(max-width:760px){
@@ -226,6 +240,7 @@ body:has(dialog[open]){overflow:hidden}
  dl{grid-template-columns:92px 1fr;font-size:14px;gap:14px 8px}
 }
 @media(max-width:370px){
+ .contact-row{gap:9px;font-size:13px}.contact-row a{gap:6px}#copy-email::before{margin-right:3px}
  .caption em{margin-left:3px}figcaption{gap:5px;font-size:12px;padding-left:12px}
  .board-info{padding:17px 15px}.board-info li{gap:9px}.board-info small{font-size:11px}
  .wrap{width:90%}.brand{font-size:19px}.nav{gap:15px}.actions>*{padding:0 13px}.eyebrow{font-size:12px}
@@ -252,6 +267,9 @@ body:has(dialog[open]){overflow:hidden}
  <symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.24.7-3.92-1.37-3.92-1.37-.53-1.35-1.3-1.71-1.3-1.71-1.04-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.37.96.1-.75.4-1.26.74-1.55-2.58-.3-5.3-1.29-5.3-5.74 0-1.27.46-2.31 1.2-3.13-.12-.3-.52-1.48.12-3.09 0 0 .98-.31 3.19 1.2a11.3 11.3 0 0 1 5.81 0c2.22-1.51 3.19-1.2 3.19-1.2.64 1.61.24 2.8.12 3.09.74.82 1.2 1.86 1.2 3.13 0 4.46-2.73 5.44-5.32 5.73.42.36.79 1.06.79 2.15v3.2c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
  <symbol id="doc" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></symbol>
+ <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6 7.2 5.7a2.1 2.1 0 0 0 2.6 0L20.5 6"/></symbol>
+ <symbol id="duplicate" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M4.5 16A2 2 0 0 1 3 14V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1.5"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
@@ -278,6 +296,10 @@ body:has(dialog[open]){overflow:hidden}
    <div class="actions">
     <a class="primary" href="#projects">查看项目<svg aria-hidden="true" class="icon down"><use href="#arrow"/></svg></a>
     <button type="button" class="secondary" id="resume"><svg aria-hidden="true" class="icon doc"><use href="#doc"/></svg>简历速览</button>
+   </div>
+   <div class="contact-row" id="contact" role="group" aria-label="联系我">
+    <a href="mailto:3472144198@qq.com" title="发送邮件给李仁欢"><svg aria-hidden="true" class="icon mail"><use href="#mail"/></svg><span id="email-address">3472144198@qq.com</span></a>
+    <button id="copy-email" type="button"><svg aria-hidden="true" class="icon duplicate"><use href="#duplicate"/></svg><span aria-live="polite">复制邮箱</span></button>
    </div>
   </div>
   <figure aria-label="项目实拍轮播">
@@ -443,12 +465,17 @@ body:has(dialog[open]){overflow:hidden}
  </div>
 </section>
 </main>
-<footer><div class="wrap"><span>© 2026 李仁欢</span><a href="https://github.com/furuiking" rel="noreferrer" target="_blank"><svg aria-hidden="true" class="icon gh"><use href="#gh"/></svg>github.com/furuiking</a><a href="#about">回到顶部<svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></a></div></footer>
+<footer><div class="wrap">
+ <span>© 2026 李仁欢</span>
+ <a href="mailto:3472144198@qq.com"><svg aria-hidden="true" class="icon mail"><use href="#mail"/></svg>3472144198@qq.com</a>
+ <a href="https://github.com/furuiking" rel="noreferrer" target="_blank"><svg aria-hidden="true" class="icon gh"><use href="#gh"/></svg>github.com/furuiking</a>
+ <a href="#about">回到顶部<svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></a>
+</div></footer>
 <dialog id="cv" aria-labelledby="cv-title">
  <div class="toolbar"><button class="primary" id="save"><svg aria-hidden="true" class="icon print"><use href="#print"/></svg>打印 / 保存为 PDF</button><button class="dismiss" aria-label="关闭简历"><svg aria-hidden="true" class="icon close"><use href="#close"/></svg></button></div>
  <div class="sheet">
   <h2 id="cv-title">李仁欢</h2><p>飞行控制 · 嵌入式开发 · 机器人</p>
-  <a href="https://github.com/furuiking">github.com/furuiking</a>
+  <div class="sheet-contact"><a href="mailto:3472144198@qq.com">3472144198@qq.com</a><a href="https://github.com/furuiking" target="_blank" rel="noopener noreferrer">github.com/furuiking</a></div>
   <div id="brief"></div>
  </div>
 </dialog>
@@ -494,6 +521,34 @@ function highlight() {
 window.addEventListener('scroll', highlight, {passive:true});
 window.addEventListener('resize', highlight);
 highlight();
+
+const copyEmail = $('#copy-email'), address = $('#email-address');
+let restoreLabel;
+copyEmail.addEventListener('click', async () => {
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(address.textContent);
+    copied = true;
+  } catch {
+    // On browsers without clipboard permission, keep the address selected for manual copying.
+    const selection = window.getSelection(), range = document.createRange();
+    range.selectNodeContents(address);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    try { copied = document.execCommand('copy'); } catch {}
+    if (copied) selection.removeAllRanges();
+  }
+  const label = copyEmail.querySelector('span'), icon = copyEmail.querySelector('use');
+  copyEmail.toggleAttribute('data-copied',copied);
+  icon.setAttribute('href',copied ? '#check' : '#duplicate');
+  label.textContent = copied ? '已复制' : '请手动复制';
+  clearTimeout(restoreLabel);
+  restoreLabel = setTimeout(() => {
+    copyEmail.removeAttribute('data-copied');
+    icon.setAttribute('href','#duplicate');
+    label.textContent = '复制邮箱';
+  }, 2200);
+});
 
 const image = $('#featured'), feature = $('#open-feature');
 const shots = $$('.photo[data-caption]');
