@@ -96,13 +96,13 @@ h3{font-size:22px;letter-spacing:-.02em;line-height:1.45}
 .tags li{font:13px/1.2 var(--mono);color:#344d7f;background:#f1f5fc;padding:5px 8px;border-radius:5px}
 .stats{display:grid;grid-template-columns:1fr 1fr;color:var(--muted);font-size:13px;margin:0 0 24px;gap:9px}
 .stats b{display:block;color:var(--ink);font:600 clamp(16px,1.45vw,21px)/1.4 "Segoe UI",Arial,sans-serif;letter-spacing:-.025em;margin-bottom:3px}
-details{border-top:1px solid var(--line)}
-summary{display:flex;align-items:center;justify-content:space-between;padding:18px 0;color:var(--blue);font-weight:600;font-size:14px;cursor:pointer;list-style:none}
+.project-links{display:flow-root;border-top:1px solid var(--line)}
+summary{display:flex;align-items:center;gap:7px;min-height:56px;width:fit-content;color:var(--blue);font-weight:600;font-size:14px;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary .icon{transition:transform .2s}
 details[open] summary .icon{transform:rotate(45deg)}
-details p{margin-bottom:16px}
-.repo{margin:20px 0 24px;gap:9px;font-size:14px;font-weight:600}
+details p{clear:both;margin-bottom:16px}
+.repo{float:right;min-height:56px;gap:6px;font-size:14px;font-weight:600}
 .record{display:grid;grid-template-columns:27% auto;padding:22px 0;color:var(--sub)}
 .record+.record{border-top:1px dashed #dce3f0;margin-top:8px;padding-top:32px;padding-bottom:0}
 .record h3,.columns h3{color:var(--ink);font-size:20px}
@@ -291,10 +291,13 @@ body:has(dialog[open]){overflow:hidden}
     <p>让四旋翼无人机跟随循迹小车，完成伴飞、定点抛投、动态降落与返航。</p>
     <ul class="tags"><li>PX4</li><li>ROS 2</li><li>Jetson Orin</li></ul>
     <div class="stats"><div><b>5.8 cm</b>动态降落误差</div><div><b>57.8 FPS</b>视觉推理帧率</div></div>
-    <details><summary>项目细节<svg aria-hidden="true" class="icon plus"><use href="#plus"/></svg></summary>
-     <p>我主导搭建四旋翼平台，集成 Pixhawk 飞控、循迹小车和 Qt 地面站。在 MaixCAM2 上部署 YOLOv8，将视觉推理和 ROS 2 消息发布拆成两个进程，端到端延迟为 31.0 ms。</p>
-     <p>联调中，30 cm 圆环命中 9/10 次，50 cm 圆环命中 10/10 次。10 次完整任务均在 82.3 秒内完成。</p>
-    </details>
+    <div class="project-links">
+     <a class="repo" href="https://github.com/furuiking/26-diansai-uav-project" target="_blank" rel="noopener noreferrer" aria-label="查看电赛源码（在新标签页打开 GitHub）"><svg aria-hidden="true" class="icon gh"><use href="#gh"/></svg>查看源码<svg aria-hidden="true" class="icon external"><use href="#arrow"/></svg></a>
+     <details><summary>项目细节<svg aria-hidden="true" class="icon plus"><use href="#plus"/></svg></summary>
+      <p>我主导搭建四旋翼平台，集成 Pixhawk 飞控、循迹小车和 Qt 地面站。在 MaixCAM2 上部署 YOLOv8，将视觉推理和 ROS 2 消息发布拆成两个进程，端到端延迟为 31.0 ms。</p>
+      <p>联调中，30 cm 圆环命中 9/10 次，50 cm 圆环命中 10/10 次。10 次完整任务均在 82.3 秒内完成。</p>
+     </details>
+    </div>
    </div>
   </article>
   <article>
@@ -314,11 +317,13 @@ body:has(dialog[open]){overflow:hidden}
     <p>从电源与信号调理板到固件，完成工业现场的多通道采集、报警和在线升级。</p>
     <ul class="tags"><li>GD32F470</li><li>RS485</li><li>PT100</li></ul>
     <div class="stats"><div><b>≤ 0.5%</b>PT100 测温误差</div><div><b>7.85–32 V</b>输入电压范围</div></div>
-    <details><summary>项目细节<svg aria-hidden="true" class="icon plus"><use href="#plus"/></svg></summary>
-     <p>我设计了电源和信号调理板，开发 GPIO、UART、SPI、ADC、RTC 驱动。仪表支持三路模拟量与 PT100 采集，通过 RS485 传输数据。</p>
-     <p>固件分为 Bootloader 与 APP，协议采用 ASCII Hex 帧和 CRC16/MODBUS 校验。我验证了采样标定、掉电保持、串口断线和在线升级，并测试了 5 V / 1 A 输出稳定性。</p>
-     <a class="repo" href="https://github.com/furuiking/gd32f407-firmware" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon gh"><use href="#gh"/></svg>查看固件源码<svg aria-hidden="true" class="icon external"><use href="#arrow"/></svg></a>
-    </details>
+    <div class="project-links">
+     <a class="repo" href="https://github.com/furuiking/gd32f407-firmware" target="_blank" rel="noopener noreferrer" aria-label="查看固件源码（在新标签页打开 GitHub）"><svg aria-hidden="true" class="icon gh"><use href="#gh"/></svg>查看源码<svg aria-hidden="true" class="icon external"><use href="#arrow"/></svg></a>
+     <details><summary>项目细节<svg aria-hidden="true" class="icon plus"><use href="#plus"/></svg></summary>
+      <p>我设计了电源和信号调理板，开发 GPIO、UART、SPI、ADC、RTC 驱动。仪表支持三路模拟量与 PT100 采集，通过 RS485 传输数据。</p>
+      <p>固件分为 Bootloader 与 APP，协议采用 ASCII Hex 帧和 CRC16/MODBUS 校验。我验证了采样标定、掉电保持、串口断线和在线升级，并测试了 5 V / 1 A 输出稳定性。</p>
+     </details>
+    </div>
    </div>
   </article>
   <article>
@@ -334,10 +339,13 @@ body:has(dialog[open]){overflow:hidden}
     <p>用深度相机定位物体，将图像坐标转换到机械臂基座坐标系，完成抓取和放置。</p>
     <ul class="tags"><li>RK3568</li><li>MoveIt</li><li>RGB-D</li></ul>
     <div class="stats"><div><b>2.8–3.7 mm</b>XY 平面误差</div><div><b>15 组</b>手眼标定数据</div></div>
-    <details><summary>项目细节<svg aria-hidden="true" class="icon plus"><use href="#plus"/></svg></summary>
-     <p>我完成了机械臂本体、夹爪和视觉模组的设计与装配。RealSense D435i 采集彩色与深度图像，结合 GGCNN 和 ArUco 手眼标定，在 RK3568 上运行 ROS Noetic。</p>
-     <p>MoveIt 负责规划预抓取姿态和直线运动。两次实机测试分别生成 44 和 48 个规划点，末端位置误差为 15.5–17.3 mm。</p>
-    </details>
+    <div class="project-links">
+     <a class="repo" href="https://github.com/furuiking/d1-550-vision-grasp" target="_blank" rel="noopener noreferrer" aria-label="查看机械臂源码（在新标签页打开 GitHub）"><svg aria-hidden="true" class="icon gh"><use href="#gh"/></svg>查看源码<svg aria-hidden="true" class="icon external"><use href="#arrow"/></svg></a>
+     <details><summary>项目细节<svg aria-hidden="true" class="icon plus"><use href="#plus"/></svg></summary>
+      <p>我完成了机械臂本体、夹爪和视觉模组的设计与装配。RealSense D435i 采集彩色与深度图像，结合 GGCNN 和 ArUco 手眼标定，在 RK3568 上运行 ROS Noetic。</p>
+      <p>MoveIt 负责规划预抓取姿态和直线运动。两次实机测试分别生成 44 和 48 个规划点，末端位置误差为 15.5–17.3 mm。</p>
+     </details>
+    </div>
    </div>
   </article>
  </div>
